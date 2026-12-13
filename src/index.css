@@ -1,0 +1,117 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@theme inline {
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --color-background: var(--bg-0);
+  --color-foreground: var(--text-100);
+  --color-card: var(--card-bg);
+  --color-card-foreground: var(--text-100);
+  --color-muted: var(--bg-200);
+  --color-muted-foreground: var(--text-300);
+  --color-border: var(--border-subtle);
+  --color-primary: var(--burgundy-800);
+  --color-ring: var(--burgundy-800);
+  --color-chart-1: #4a1c24;
+  --color-chart-2: #8e5a2b;
+  --color-chart-3: #6c2d38;
+  --color-chart-4: #36493d;
+  --color-chart-5: #5f4046;
+}
+
+:root {
+  --bg-0: #faf7f2;
+  --bg-100: #f3ede3;
+  --bg-200: #e8dfd2;
+  --bg-300: #d8cbba;
+  --card-bg: #faf7f2;
+  --border-subtle: rgba(74, 28, 36, 0.16);
+  --burgundy-900: #361219;
+  --burgundy-800: #4a1c24;
+  --burgundy-700: #5d252f;
+  --burgundy-600: #72313c;
+  --bronze-600: #9a7b3e;
+  --text-100: #241114;
+  --text-200: #43282c;
+  --text-300: #664c50;
+  --text-400: #876e71;
+  --radius: 0.5rem;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-0);
+    color: var(--text-100);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--bg-0);
+    color: var(--text-100);
+    overflow-x: clip;
+    margin: 0;
+  }
+}
+
+.font-instrument-serif {
+  font-family: "Instrument Serif", Georgia, serif;
+}
+
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-slide-in-1 {
+  animation: fadeSlideIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both;
+}
+
+.animate-fade-slide-in-2 {
+  animation: fadeSlideIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
+}
+
+.animate-fade-slide-in-3 {
+  animation: fadeSlideIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
+}
+
+.animate-fade-slide-in-4 {
+  animation: fadeSlideIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.34s both;
+}
+
+@keyframes charcoalBurgundyDrift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.bg-charcoal-burgundy-animated {
+  background: linear-gradient(125deg, #161314 0%, #2b1116 32%, #4a1c24 58%, #1d1416 82%, #131112 100%);
+  background-size: 240% 240%;
+  animation: charcoalBurgundyDrift 16s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-slide-in-1,
+  .animate-fade-slide-in-2,
+  .animate-fade-slide-in-3,
+  .animate-fade-slide-in-4,
+  .bg-charcoal-burgundy-animated {
+    animation: none;
+  }
+}
